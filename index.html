@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swati Shanti | Cloud & DevOps</title>
+
+    <!-- Modern Fonts: Outfit for striking structural headers, Inter for readable body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3d5635',    /* Olive Green from template */
+                        secondary: '#e5e5e5',  /* Soft gray background */
+                        dark: '#1a1a1a',       /* Almost black for text */
+                        light: '#f5f5f5',      /* Off-white */
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        serif: ['Outfit', 'sans-serif'],
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%, 100%': { opacity: '0.5' },
+                            '50%': { opacity: '1' },
+                        }
+                    },
+                    animation: {
+                        marquee: 'marquee 25s linear infinite',
+                        float: 'float 6s ease-in-out infinite',
+                        glow: 'glow 4s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-outline {
+                -webkit-text-stroke: 1px #e5e5e5;
+                color: transparent;
+            }
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #1a1a1a;
+        }
+
+        /* Custom minimal scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f5f5; }
+        ::-webkit-scrollbar-thumb { background: #3d5635; }
+        ::-webkit-scrollbar-thumb:hover { background: #2d4027; }
+        
+        .image-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,26,26,0.8), transparent);
+            pointer-events: none;
+        }
+
+        /* Custom Brutalist Cursor */
+        .cursor-dot {
+            width: 14px;
+            height: 14px;
+            background-color: #1a1a1a;
+            border-radius: 50%;
+            position: fixed;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+        }
+        .cursor-dot.active {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(61, 86, 53, 0.4); /* Primary shade */
+            mix-blend-mode: multiply;
+            border: 2px solid #1a1a1a;
+        }
+        
+        /* Hide default cursor globally */
+        body { cursor: none; }
+        a, button, .cursor-pointer { cursor: none !important; }
+    </style>
+</head>
+
+<body class="font-body antialiased selection:bg-primary selection:text-white relative">
+
+    <!-- Global Noise Texture Overlay -->
+    <div class="fixed inset-0 z-[100] pointer-events-none opacity-[0.03]"
+        style="background-image: url('https://www.transparenttextures.com/patterns/stardust.png');"></div>
+
+    <!-- Navigation Line (Modern Glass) -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-[#f5f5f5]/80 backdrop-blur-md border-b border-gray-200 transition-all duration-300">
+        <div class="max-w-[1600px] mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#"
+                class="font-sans font-black tracking-tight text-3xl text-dark hover:text-primary transition-colors cursor-pointer select-none">
+                Swati<span class="text-primary">.</span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-semibold tracking-wide text-gray-500">
+                <a href="#cv" class="hover:text-dark hover:-translate-y-1 transition-transform inline-block">Profile /
+                    CV</a>
+                <a href="#index" class="hover:text-dark hover:-translate-y-1 transition-transform inline-block">Project
+                    Index</a>
+                <a href="#project-1"
+                    class="hover:text-dark hover:-translate-y-1 transition-transform inline-block">Projects</a>
+            </div>
+            <a href="swatii%20cv.pdf" download="Swati_Resume.pdf"
+                class="text-sm font-bold bg-dark text-white hover:bg-primary transition-all px-8 py-3 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1">Resume</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Title Page (Advanced Brutalist Overlap) -->
+        <section
+            class="min-h-screen flex flex-col justify-center px-6 pt-24 pb-12 max-w-[1600px] mx-auto relative gs-fade overflow-hidden">
+
+            <!-- Global Background Typographical Accents -->
+            <div
+                class="absolute top-[15%] right-[-5%] text-[15rem] leading-none font-sans font-black text-gray-200 opacity-30 select-none z-0 hidden lg:block">
+                DEV
+            </div>
+            <div
+                class="absolute bottom-[5%] left-[-2%] text-[15rem] leading-none font-sans font-black text-gray-200 opacity-30 select-none z-0 hidden lg:block">
+                OPS
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-center h-full relative z-10 w-full mt-12">
+
+                <!-- Left Content: Giant Typography & Data Box -->
+                <div class="lg:col-span-7 flex flex-col h-full justify-center">
+
+                    <div
+                        class="inline-flex items-center gap-3 bg-white/60 backdrop-blur-sm border border-gray-200 rounded-full px-6 py-2 w-fit mb-8 shadow-sm">
+                        <span class="relative flex h-3 w-3">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                        </span>
+                        <p class="font-sans font-bold tracking-widest uppercase text-dark text-xs">
+                            Cloud & DevOps Engineer
+                        </p>
+                    </div>
+
+                    <div class="overflow-hidden mb-8">
+                        <h1
+                            class="hero-text font-sans font-black text-[5rem] md:text-[8rem] lg:text-[10rem] xl:text-[11rem] leading-[0.8] tracking-tighter uppercase whitespace-pre-line text-dark relative z-20">
+                            SWATI<br>
+                            <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-gray-400">SHANTI.</span>
+                        </h1>
+                    </div>
+
+                    <div
+                        class="mt-4 md:max-w-md bg-white/50 backdrop-blur-md rounded-3xl border border-white/60 shadow-xl p-8 relative z-30">
+                        <h2 class="font-sans font-bold text-2xl mb-4 text-dark tracking-tight">Portfolio '26</h2>
+                        <p class="font-body text-sm text-gray-600 leading-relaxed text-justify">
+                            Architecting scalable cloud infrastructure alongside exceptional web experiences.
+                            Specializing in deploying microservices on AWS, building automated CI/CD pipelines, and
+                            writing robust frontend logic.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Abstract Image & Badge -->
+                <div class="lg:col-span-5 relative mt-12 lg:mt-0 animate-float">
+                    <!-- Image -->
+                    <div
+                        class="h-[60vh] lg:h-[75vh] w-full relative group rounded-[2.5rem] shadow-[0_30px_60px_rgba(0,0,0,0.15)] overflow-hidden bg-gray-200 z-10 transition-transform duration-700 hover:-translate-y-4">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop"
+                            alt="Cloud Architecture"
+                            class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-1000 scale-105 group-hover:scale-100">
+                        <div class="absolute inset-0 bg-primary mix-blend-multiply opacity-10"></div>
+
+                        <!-- Premium Glass Reflection -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-b from-white/30 to-transparent opacity-50 pointer-events-none">
+                        </div>
+                    </div>
+
+                    <!-- Decorative Glowing Square -->
+                    <div
+                        class="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/90 rounded-3xl shadow-[0_0_40px_rgba(61,86,53,0.5)] z-20 flex hidden md:block backdrop-blur-md animate-glow">
+                    </div>
+
+                    <!-- Spinning Circular Badge -->
+                    <div
+                        class="absolute top-12 -left-16 bg-white/90 backdrop-blur-xl rounded-full w-32 h-32 border border-white/50 shadow-2xl z-30 hidden md:flex items-center justify-center animate-[spin_20s_linear_infinite]">
+                        <svg viewBox="0 0 100 100" class="w-full h-full relative" style="transform: scale(0.85)">
+                            <path id="textPath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                                fill="none"></path>
+                            <text class="text-[12px] font-sans font-black uppercase tracking-widest text-primary">
+                                <textPath href="#textPath" startOffset="0%">
+                                    ✦ CLOUD ✦ DEVOPS ✦ AWS
+                                </textPath>
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div
+                class="absolute bottom-12 left-6 md:left-12 flex items-center gap-4 text-dark opacity-50 z-20 hover:opacity-100 transition-opacity">
+                <i data-lucide="arrow-down" class="w-5 h-5 animate-bounce"></i>
+                <span class="text-xs font-bold tracking-widest uppercase">Scroll to explore</span>
+            </div>
+        </section>
+
+        <!-- Infinite Brutalist Marquee -->
+        <div
+            class="w-full bg-primary text-white py-6 overflow-hidden border-y-4 border-dark flex items-center relative z-20 top-12">
+            <div class="whitespace-nowrap flex animate-marquee text-4xl font-sans font-black uppercase tracking-widest">
+                <span class="mx-8">✦ Swati Shanti</span>
+                <span class="mx-8 text-outline text-transparent" style="-webkit-text-stroke: 1.5px white;">Cloud &
+                    DevOps</span>
+                <span class="mx-8">✦ AWS Architect</span>
+                <span class="mx-8 text-outline text-transparent"
+                    style="-webkit-text-stroke: 1.5px white;">Microservices</span>
+                <span class="mx-8">✦ Full Stack</span>
+                <span class="mx-8 text-outline text-transparent" style="-webkit-text-stroke: 1.5px white;">Docker &
+                    Jenkins</span>
+                <!-- Duplicate for seamless scroll -->
+                <span class="mx-8">✦ Swati Shanti</span>
+                <span class="mx-8 text-outline text-transparent" style="-webkit-text-stroke: 1.5px white;">Cloud &
+                    DevOps</span>
+                <span class="mx-8">✦ AWS Architect</span>
+                <span class="mx-8 text-outline text-transparent"
+                    style="-webkit-text-stroke: 1.5px white;">Microservices</span>
+                <span class="mx-8">✦ Full Stack</span>
+                <span class="mx-8 text-outline text-transparent" style="-webkit-text-stroke: 1.5px white;">Docker &
+                    Jenkins</span>
+            </div>
+        </div>
+
+        <!-- Profil / CV Section -->
+        <section id="cv" class="py-24 px-6 max-w-[1600px] mx-auto border-t border-gray-300 gs-fade scroll-mt-20">
+            <div class="grid lg:grid-cols-12 gap-16">
+
+                <!-- Left Title Column -->
+                <div class="lg:col-span-3">
+                    <div
+                        class="bg-primary/10 text-primary font-bold tracking-widest text-sm uppercase px-6 py-2 rounded-full w-fit inline-block mb-8">
+                        Profile
+                    </div>
+                    <h3 class="font-sans font-black text-6xl tracking-tighter">CV.</h3>
+
+                    <!-- QR Code / Contact block -->
+                    <div class="mt-20 border-t border-gray-300 pt-8">
+                        <div class="flex flex-col gap-4 text-sm text-gray-600">
+                            <a href="mailto:swatishanti188@gmail.com"
+                                class="flex items-center gap-3 hover:text-primary transition-colors">
+                                <i data-lucide="mail" class="w-4 h-4"></i> swatishanti188@gmail.com
+                            </a>
+                            <a href="https://www.linkedin.com/in/swati-shanti12"
+                                class="flex items-center gap-3 hover:text-primary transition-colors">
+                                <i data-lucide="linkedin" class="w-4 h-4"></i> swati-shanti12
+                            </a>
+                            <a href="https://github.com/SwatiShanti"
+                                class="flex items-center gap-3 hover:text-primary transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i> SwatiShanti
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Profile Column -->
+                <div class="lg:col-span-4 flex flex-col items-center text-center">
+                    <div
+                        class="w-64 h-64 bg-gray-200 rounded-full overflow-hidden mb-8 border-[6px] border-white shadow-[0_20px_40px_rgba(0,0,0,0.1)] relative group">
+                        <!-- User Image Placeholder -->
+                        <img src="image.png" alt="Swati Shanti"
+                            class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0">
+                    </div>
+                    <h4 class="font-sans font-bold text-xl uppercase tracking-widest mb-2">Swati Shanti</h4>
+                    <p class="text-primary font-medium text-sm uppercase tracking-wider mb-8">B.Tech Undergraduate</p>
+
+                    <p class="text-gray-600 text-sm leading-relaxed max-w-sm text-justify">
+                        I am a Cloud Engineer and Web Developer architecting scalable cloud infrastructure alongside
+                        exceptional web experiences. I specialize in deploying microservices on AWS, building automated
+                        CI/CD pipelines, and writing robust frontend logic.
+                    </p>
+                </div>
+
+                <!-- Right Details Column -->
+                <div class="lg:col-span-5 space-y-12">
+
+                    <!-- Education -->
+                    <div>
+                        <h5
+                            class="font-sans font-bold text-sm uppercase tracking-widest border-b border-gray-300 pb-2 mb-6">
+                            Education</h5>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-[100px_1fr] gap-4 text-sm">
+                                <div class="text-gray-400 font-medium text-xs pt-1">2023 - 2027</div>
+                                <div>
+                                    <p class="font-bold text-dark">Lovely Professional University</p>
+                                    <p class="text-gray-500 mt-1">B.Tech - Computer Science Engineering</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills Matrix -->
+                    <div>
+                        <h5
+                            class="font-sans font-bold text-sm uppercase tracking-widest border-b border-gray-300 pb-2 mb-6">
+                            Skill Matrix</h5>
+                        <div class="grid grid-cols-2 gap-x-8 gap-y-4 text-sm text-gray-700">
+                            <div
+                                class="flex items-center justify-between p-2 hover:bg-gray-200 transition-colors duration-300 cursor-pointer">
+                                <span class="font-bold">AWS / Cloud</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-gray-300"></div>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center justify-between p-2 hover:bg-gray-200 transition-colors duration-300 cursor-pointer">
+                                <span class="font-bold">Docker & CI/CD</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-gray-300"></div>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center justify-between p-2 hover:bg-gray-200 transition-colors duration-300 cursor-pointer">
+                                <span class="font-bold">Python & ML</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-gray-300"></div>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center justify-between p-2 hover:bg-gray-200 transition-colors duration-300 cursor-pointer">
+                                <span class="font-bold">React & Node</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-primary"></div>
+                                    <div class="w-2 h-2 bg-gray-300"></div>
+                                    <div class="w-2 h-2 bg-gray-300"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tech Badges -->
+                    <div>
+                        <h5
+                            class="font-sans font-bold text-sm uppercase tracking-widest border-b border-gray-300 pb-2 mb-6">
+                            Tech Stack</h5>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700">AWS
+                                EC2/S3</span>
+                            <span
+                                class="px-3 py-1 bg-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700">Docker</span>
+                            <span
+                                class="px-3 py-1 bg-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700">Jenkins</span>
+                            <span
+                                class="px-3 py-1 bg-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700">Python</span>
+                            <span
+                                class="px-3 py-1 bg-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700">React</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Index -->
+        <section id="index" class="py-24 px-6 max-w-[1600px] mx-auto gs-fade scroll-mt-20">
+            <div class="flex justify-end mb-12">
+                <div
+                    class="bg-primary text-white px-8 py-6 w-fit rounded-[2rem] shadow-[0_20px_40px_rgba(61,86,53,0.3)] border border-primary/20">
+                    <h2 class="font-sans font-bold text-lg text-primary-200 uppercase tracking-widest opacity-80">
+                        Project</h2>
+                    <h3 class="font-sans font-black text-4xl tracking-tighter">INDEX.</h3>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-[600px]">
+
+                <!-- Index Card 1 -->
+                <a href="#project-1"
+                    class="relative group overflow-hidden bg-gray-200 h-full flex flex-col justify-end rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_50px_rgba(61,86,53,0.3)] hover:-translate-y-3 transition-all duration-700 border border-white/40 hover:border-primary/50">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop"
+                        alt="Self Healing"
+                        class="absolute inset-0 w-full h-full object-cover grayscale transition-transform duration-1000 group-hover:scale-110">
+                    <!-- Glass Layers -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-primary/20 mix-blend-color-burn opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                    </div>
+
+                    <div
+                        class="relative z-10 p-8 text-white transform translate-y-6 group-hover:translate-y-0 transition-all duration-500 backdrop-blur-sm group-hover:backdrop-blur-none rounded-b-[2.5rem]">
+                        <div
+                            class="text-7xl font-sans font-black text-transparent bg-clip-text bg-gradient-to-b from-white/80 to-white/10 mb-4 group-hover:from-white group-hover:to-white/50 transition-all duration-500">
+                            01.</div>
+                        <h4
+                            class="font-sans font-bold text-2xl uppercase tracking-widest border-t border-white/20 pt-4 group-hover:border-primary/50 transition-colors">
+                            Self-Healing<br>Connect</h4>
+
+                        <!-- Hover Reveal Arrow -->
+                        <div
+                            class="absolute top-8 right-8 opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 transition-all duration-500 text-primary-200">
+                            <i data-lucide="arrow-up-right" class="w-8 h-8"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Index Card 2 -->
+                <a href="#project-2"
+                    class="relative group overflow-hidden bg-gray-200 h-full flex flex-col justify-end rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_50px_rgba(61,86,53,0.3)] hover:-translate-y-3 transition-all duration-700 border border-white/40 hover:border-primary/50">
+                    <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=800&auto=format&fit=crop"
+                        alt="ML Recommender"
+                        class="absolute inset-0 w-full h-full object-cover grayscale transition-transform duration-1000 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-primary/20 mix-blend-color-burn opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                    </div>
+
+                    <div
+                        class="relative z-10 p-8 text-white transform translate-y-6 group-hover:translate-y-0 transition-all duration-500 backdrop-blur-sm group-hover:backdrop-blur-none rounded-b-[2.5rem]">
+                        <div
+                            class="text-7xl font-sans font-black text-transparent bg-clip-text bg-gradient-to-b from-white/80 to-white/10 mb-4 group-hover:from-white group-hover:to-white/50 transition-all duration-500">
+                            02.</div>
+                        <h4
+                            class="font-sans font-bold text-2xl uppercase tracking-widest border-t border-white/20 pt-4 group-hover:border-primary/50 transition-colors">
+                            Fashion Trend<br>ML</h4>
+
+                        <div
+                            class="absolute top-8 right-8 opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 transition-all duration-500 text-primary-200">
+                            <i data-lucide="arrow-up-right" class="w-8 h-8"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Index Card 3 -->
+                <a href="#project-3"
+                    class="relative group overflow-hidden bg-gray-200 h-full flex flex-col justify-end rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_50px_rgba(61,86,53,0.3)] hover:-translate-y-3 transition-all duration-700 border border-white/40 hover:border-primary/50">
+                    <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=800&auto=format&fit=crop"
+                        alt="Energy Bot"
+                        class="absolute inset-0 w-full h-full object-cover grayscale transition-transform duration-1000 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-primary/20 mix-blend-color-burn opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                    </div>
+
+                    <div
+                        class="relative z-10 p-8 text-white transform translate-y-6 group-hover:translate-y-0 transition-all duration-500 backdrop-blur-sm group-hover:backdrop-blur-none rounded-b-[2.5rem]">
+                        <div
+                            class="text-7xl font-sans font-black text-transparent bg-clip-text bg-gradient-to-b from-white/80 to-white/10 mb-4 group-hover:from-white group-hover:to-white/50 transition-all duration-500">
+                            03.</div>
+                        <h4
+                            class="font-sans font-bold text-2xl uppercase tracking-widest border-t border-white/20 pt-4 group-hover:border-primary/50 transition-colors">
+                            Energy Consumption<br>Assistant</h4>
+
+                        <div
+                            class="absolute top-8 right-8 opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 transition-all duration-500 text-primary-200">
+                            <i data-lucide="arrow-up-right" class="w-8 h-8"></i>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Project 01 Details (Brutalist Offset Grid Layout) -->
+        <section id="project-1"
+            class="min-h-screen flex items-center bg-light py-20 px-6 gs-fade scroll-mt-24 overflow-hidden">
+            <div class="max-w-[1400px] mx-auto w-full grid lg:grid-cols-12 items-center">
+
+                <!-- Data Block -->
+                <div
+                    class="lg:col-span-5 relative z-20 w-full bg-primary text-white p-10 md:p-14 shadow-2xl rounded-[2.5rem] border border-white/20 order-2 lg:order-1 lg:translate-x-12 lg:-translate-y-8">
+                    <div class="text-6xl font-serif font-black italic mb-8 text-white/50">01.</div>
+
+                    <h2 class="font-sans font-black text-4xl lg:text-5xl uppercase tracking-tighter leading-[0.9] mb-8">
+                        Self-Healing<br>Connect App
+                    </h2>
+
+                    <div
+                        class="grid grid-cols-[100px_1fr] gap-4 text-xs font-bold tracking-widest uppercase border-t border-white/20 pt-6 mb-8">
+                        <div class="text-white/60">Role</div>
+                        <div>DevOps Engineer</div>
+
+                        <div class="text-white/60">Tech</div>
+                        <div>Docker, Jenkins</div>
+                    </div>
+
+                    <p class="font-body text-sm leading-relaxed text-gray-200 text-justify mb-10">
+                        I engineered an automated CI/CD pipeline using Jenkins to ensure reliable and scalable
+                        deployments. The full-stack app was completely Dockerized, ensuring exact environment parity
+                        across development and production, resulting in highly scalable self-healing orchestration
+                        patterns.
+                    </p>
+
+                    <a href="#"
+                        class="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-widest hover:text-dark transition-colors border border-white rounded-full px-6 py-3 hover:bg-white hover:text-primary">
+                        View GitHub <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Image Block -->
+                <div
+                    class="lg:col-span-7 h-[50vh] lg:h-[75vh] w-full relative z-10 group rounded-[2.5rem] shadow-2xl overflow-hidden bg-gray-200 order-1 lg:order-2">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop"
+                        alt="DevOps"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-transform duration-1000 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-primary mix-blend-multiply opacity-10"></div>
+                    <div
+                        class="parallax-number text-[12rem] leading-none font-sans font-black text-white mix-blend-overlay absolute -bottom-10 right-4 opacity-40">
+                        01</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project 02 Details (Reversed Offset Grid Layout) -->
+        <section id="project-2"
+            class="min-h-screen flex items-center bg-primary/5 py-20 px-6 gs-fade scroll-mt-24 overflow-hidden">
+            <div class="max-w-[1400px] mx-auto w-full grid lg:grid-cols-12 items-center">
+
+                <!-- Image Block (Left side for #2) -->
+                <div
+                    class="lg:col-span-7 h-[50vh] lg:h-[75vh] w-full relative z-10 group rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.15)] overflow-hidden bg-gray-200 order-1">
+                    <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1200&auto=format&fit=crop"
+                        alt="AI"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-transform duration-1000 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-primary mix-blend-multiply opacity-10"></div>
+                    <div
+                        class="parallax-number text-[12rem] leading-none font-sans font-black text-white mix-blend-overlay absolute -bottom-10 left-4 opacity-40">
+                        02</div>
+                </div>
+
+                <!-- Data Block Right -->
+                <div
+                    class="lg:col-span-5 relative z-20 w-full bg-dark text-white p-10 md:p-14 shadow-[0_20px_40px_rgba(26,26,26,0.5)] rounded-[2.5rem] border border-gray-800 order-2 lg:-translate-x-12 lg:translate-y-12">
+                    <div class="text-6xl font-serif font-black italic mb-8 text-white/50">02.</div>
+
+                    <h2 class="font-sans font-black text-4xl lg:text-5xl uppercase tracking-tighter leading-[0.9] mb-8">
+                        Fashion Trend<br>ML Recommender
+                    </h2>
+
+                    <div
+                        class="grid grid-cols-[100px_1fr] gap-4 text-xs font-bold tracking-widest uppercase border-t border-white/20 pt-6 mb-8">
+                        <div class="text-white/60">Sphere</div>
+                        <div>Data Science / ML</div>
+
+                        <div class="text-white/60">Stack</div>
+                        <div>Python, Pandas</div>
+                    </div>
+
+                    <p class="font-body text-sm leading-relaxed text-gray-300 text-justify mb-10">
+                        Driven by complex Python libraries such as Pandas and NumPy, this project represents a fully
+                        functioning machine learning model. It utilizes AI-driven recommendation techniques merging
+                        collaborative and content-based filtering to perform Exploratory Data Analysis (EDA) on customer
+                        stylistic preferences.
+                    </p>
+
+                    <a href="#"
+                        class="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-widest hover:text-dark transition-colors border border-white rounded-full px-6 py-3 hover:bg-white hover:text-dark">
+                        View GitHub <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project 03 Details (Brutalist Offset Grid Layout) -->
+        <section id="project-3"
+            class="min-h-screen flex items-center bg-light py-20 px-6 gs-fade scroll-mt-24 overflow-hidden">
+            <div class="max-w-[1400px] mx-auto w-full grid lg:grid-cols-12 items-center">
+
+                <!-- Data Block -->
+                <div
+                    class="lg:col-span-5 relative z-20 w-full bg-primary text-white p-10 md:p-14 shadow-2xl rounded-[2.5rem] border border-white/20 order-2 lg:order-1 lg:translate-x-12 lg:-translate-y-8">
+                    <div class="text-6xl font-serif font-black italic mb-8 text-white/50">03.</div>
+
+                    <h2 class="font-sans font-black text-4xl lg:text-5xl uppercase tracking-tighter leading-[0.9] mb-8">
+                        Energy Consumption<br>Assistant
+                    </h2>
+
+                    <div
+                        class="grid grid-cols-[100px_1fr] gap-4 text-xs font-bold tracking-widest uppercase border-t border-white/20 pt-6 mb-8">
+                        <div class="text-white/60">Role</div>
+                        <div>Frontend Dev</div>
+
+                        <div class="text-white/60">Tech</div>
+                        <div>JavaScript, Gemini API</div>
+                    </div>
+
+                    <p class="font-body text-sm leading-relaxed text-gray-200 text-justify mb-10">
+                        Engineered an AI-powered Bot analyzing user energy usage to deliver real-time, personalized
+                        efficiency recommendations. This scalable interactive interface uses the Gemini API behind
+                        structurally optimized JavaScript logic.
+                    </p>
+
+                    <a href="#"
+                        class="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-widest hover:text-dark transition-colors border border-white rounded-full px-6 py-3 hover:bg-white hover:text-primary">
+                        View GitHub <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Image Block -->
+                <div
+                    class="lg:col-span-7 h-[50vh] lg:h-[75vh] w-full relative z-10 group rounded-[2.5rem] shadow-2xl overflow-hidden bg-gray-200 order-1 lg:order-2">
+                    <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop"
+                        alt="Energy"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-transform duration-1000 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-primary mix-blend-multiply opacity-10"></div>
+                    <div
+                        class="parallax-number text-[12rem] leading-none font-sans font-black text-white mix-blend-overlay absolute -bottom-10 right-4 opacity-40">
+                        03</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-primary text-white py-12 px-6">
+        <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <h1 class="font-sans font-black text-3xl tracking-tight">Swati<span class="text-gray-300">.</span></h1>
+            <div class="flex gap-6 text-sm font-bold tracking-widest uppercase items-center">
+                <a href="#" class="text-white hover:text-gray-300 transition-colors">GitHub</a>
+                <a href="#" class="text-white hover:text-gray-300 transition-colors">LinkedIn</a>
+                <a href="#" class="text-white hover:text-gray-300 transition-colors">LeetCode</a>
+                <a href="#" class="text-white hover:text-gray-300 transition-colors">HackerRank</a>
+            </div>
+            <p class="text-xs uppercase tracking-widest font-medium opacity-60">© 2026 Crafted specifically for Swati
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        lucide.createIcons();
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Simple sharp fadeups matching brutalist style
+        gsap.utils.toArray('.gs-fade').forEach(section => {
+            gsap.from(section, {
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 85%",
+                },
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+        });
+
+        // Hero Typography Stagger
+        gsap.from(".hero-text", {
+            y: 100,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power4.out",
+            delay: 0.2
+        });
+
+        // Parallax for Background Numbers
+        gsap.utils.toArray('.parallax-number').forEach(num => {
+            gsap.to(num, {
+                y: -150,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: num.parentElement,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+        });
+
+        // Custom Cursor Logic
+        const cursor = document.createElement('div');
+        cursor.classList.add('cursor-dot');
+        document.body.appendChild(cursor);
+
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Use GSAP ticker for smooth cursor interpolation
+        gsap.ticker.add(() => {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
+        });
+
+        // Enlarge cursor on interactive elements
+        document.querySelectorAll('a, button, .cursor-pointer').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+        });
+    </script>
+</body>
+
+</html>
